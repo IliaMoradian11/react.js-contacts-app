@@ -3,43 +3,47 @@ import styles from "./Contacts.module.css";
 import regexList from "../Constants/regexList";
 import Alert from "./Alert";
 import { v7 } from "uuid";
+import forms from "../Constants/forms";
 
 function Contacts({ contacts, setContacts }) {
-  const [name, setName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phoneNumber, setPhoneNumber] = useState("");
+  const [formDatas, setFormDatas] = useState({
+    name: "",
+    lastName: "",
+    email: "",
+    phone: "",
+  });
   const [alert, setAlert] = useState(false);
-  function nameChangeHandler(event) {
-    setName(event.target.value);
-  }
-  function lastNameChangeHandler(event) {
-    setLastName(event.target.value);
-  }
-  function emailChangeHandler(event) {
-    setEmail(event.target.value);
-  }
-  function phoneNumberChangeHandler(event) {
-    setPhoneNumber(event.target.value);
+
+  function changeHandler(event) {
+    const name = event.target.name;
+    const value = event.target.value;
+    setFormDatas((formDatas) => ({ ...formDatas, [name]: value }));
   }
 
   function submitHandler(event) {
-    setAlert(false);
     event.preventDefault();
     if (
-      regexList[0].test(name) &&
-      regexList[0].test(lastName) &&
-      regexList[1].test(email) &&
-      regexList[2].test(phoneNumber)
+      regexList[0].test(formDatas.name) &&
+      regexList[0].test(formDatas.lastName) &&
+      regexList[1].test(formDatas.email) &&
+      regexList[2].test(formDatas.phone)
     ) {
+      setAlert(false);
       setContacts(() => [
         ...contacts,
-        { name: `${name} ${lastName}`, email, phoneNumber, id: v7() },
+        {
+          name: `${formDatas.name} ${formDatas.lastName}`,
+          email: formDatas.email,
+          phone: formDatas.phone,
+          id: v7(),
+        },
       ]);
-      setName("");
-      setLastName("");
-      setEmail("");
-      setPhoneNumber("");
+      setFormDatas({
+        name: "",
+        lastName: "",
+        email: "",
+        phone: "",
+      });
     } else {
       setAlert("Please enter valid data!");
     }
@@ -48,38 +52,17 @@ function Contacts({ contacts, setContacts }) {
   return (
     <div className={styles.contacts}>
       <form>
-        <input
-          type="text"
-          id=""
-          className={styles.input}
-          placeholder="Name"
-          onChange={nameChangeHandler}
-          value={name}
-        />
-        <input
-          type="text"
-          id=""
-          className={styles.input}
-          placeholder="Last Name"
-          onChange={lastNameChangeHandler}
-          value={lastName}
-        />
-        <input
-          type="email"
-          id=""
-          className={styles.input}
-          placeholder="Email"
-          onChange={emailChangeHandler}
-          value={email}
-        />
-        <input
-          type="tel"
-          id=""
-          className={styles.input}
-          placeholder="Phone"
-          onChange={phoneNumberChangeHandler}
-          value={phoneNumber}
-        />
+        {forms.map((form) => (
+          <input
+            key={form.name}
+            type={form.type}
+            className={styles.input}
+            placeholder={form.placeholder}
+            onChange={changeHandler}
+            value={formDatas[form.name]}
+            name={form.name}
+          />
+        ))}
         <button type="submit" onClick={submitHandler}>
           Add Contact
         </button>

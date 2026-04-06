@@ -32,7 +32,7 @@ function ContactsList({ contacts, setContacts }) {
               </div>
               <div>
                 <span>📞</span>
-                <p>{contact.phoneNumber}</p>
+                <p>{contact.phone}</p>
               </div>
               <button type="button" onClick={removeHandler}>
                 🗑️
