@@ -1,24 +1,25 @@
-div {
-  margin-top: 50px;
+.header {
+  margin: 50px 0;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
-h1 {
+.title {
   color: #304ffe;
+  margin-bottom: 20px;
 }
-p {
+.subtitle {
   color: grey;
 }
-a {
+.header a {
   color: #304ffe;
   background-color: #bbdefb;
   text-decoration: none;
   padding: 4px 7px;
   border-radius: 3px;
-  transition: all 0.3s;
+  transition: all ease-in-out 0.3s;
 }
-a:hover {
-  color: #bbdefb;
+.header a:hover {
+  color: white;
   background-color: #304ffe;
 }
