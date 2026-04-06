@@ -1,0 +1,41 @@
+.contacts {
+  width: 100%;
+  box-shadow: 0 7px 29px 0 #304ffe25;
+  border-radius: 20px;
+  padding: 30px 50px;
+}
+.contacts form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+.input {
+  width: 50%;
+  width: 100%;
+  height: 100%;
+  padding: 10px 15px;
+  border: 2px solid #eaeaea;
+  border-radius: 10px;
+  font-size: 1rem;
+  color: #304ffe;
+}
+.input:focus {
+  outline: none;
+  border-color: #304ffe;
+}
+.contacts button[type="submit"] {
+  background-color: #304ffe;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  grid-column-start: 1;
+  grid-column-end: 3;
+  padding: 10px;
+  border-radius: 10px;
+  height: 40px;
+  font-size: 1rem;
+  transition: all 0.2s ease-in-out;
+}
+.contacts button[type="submit"]:hover {
+  box-shadow: 0 7px 29px 0 #0c2ad487;
+}
