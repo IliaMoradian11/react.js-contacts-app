@@ -3,6 +3,7 @@
   box-shadow: 0 7px 29px 0 #304ffe25;
   border-radius: 20px;
   padding: 30px 50px;
+  position: relative;
 }
 .contacts form {
   display: grid;

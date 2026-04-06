@@ -1,12 +1,14 @@
 import { useState } from "react";
 import styles from "./Contacts.module.css";
 import regexList from "../Constants/regexList";
+import Alert from "./Alert";
 
 function Contacts({ contacts, setContacts }) {
   const [name, setName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
+  const [alert, setAlert] = useState(false);
   function nameChangeHandler(event) {
     setName(event.target.value);
   }
@@ -21,6 +23,7 @@ function Contacts({ contacts, setContacts }) {
   }
 
   function submitHandler(event) {
+    setAlert(false);
     event.preventDefault();
     if (
       regexList[0].test(name) &&
@@ -33,7 +36,7 @@ function Contacts({ contacts, setContacts }) {
         { name: `${name} ${lastName}`, email, phoneNumber },
       ]);
     } else {
-      console.log("X invalid!");
+      setAlert("Please enter valid data!");
     }
   }
 
@@ -76,6 +79,7 @@ function Contacts({ contacts, setContacts }) {
           Add Contact
         </button>
       </form>
+      <Alert alert={alert} setAlert={setAlert} />
     </div>
   );
 }
