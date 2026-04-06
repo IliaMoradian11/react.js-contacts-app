@@ -1,7 +1,8 @@
 import { useState } from "react";
 import styles from "./Contacts.module.css";
+import regexList from "../Constants/regexList";
 
-function Contacts() {
+function Contacts({ contacts, setContacts }) {
   const [name, setName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
@@ -21,6 +22,19 @@ function Contacts() {
 
   function submitHandler(event) {
     event.preventDefault();
+    if (
+      regexList[0].test(name) &&
+      regexList[0].test(lastName) &&
+      regexList[1].test(email) &&
+      regexList[2].test(phoneNumber)
+    ) {
+      setContacts(() => [
+        ...contacts,
+        { name: `${name} ${lastName}`, email, phoneNumber },
+      ]);
+    } else {
+      console.log("X invalid!");
+    }
   }
 
   return (
