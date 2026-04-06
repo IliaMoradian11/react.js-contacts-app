@@ -1,8 +1,16 @@
 import styles from "./ContactsList.module.css";
 import { v7 } from "uuid";
 
-function ContactsList({ contacts }) {
-  //setContacts
+function ContactsList({ contacts, setContacts }) {
+  function removeHandler(event) {
+    setContacts(() =>
+      contacts.filter((contact) => {
+        if (contact.id !== event.target.parentElement.dataset.id) {
+          return true;
+        }
+      }),
+    );
+  }
 
   return (
     <div className={styles.container}>
@@ -16,7 +24,7 @@ function ContactsList({ contacts }) {
       >
         {contacts.length ? (
           contacts.map((contact) => (
-            <li className={styles.contact} key={v7()}>
+            <li className={styles.contact} key={v7()} data-id={contact.id}>
               <div>{contact.name}</div>
               <div>
                 <span>📬</span>
@@ -26,7 +34,9 @@ function ContactsList({ contacts }) {
                 <span>📞</span>
                 <p>{contact.phoneNumber}</p>
               </div>
-              <button type="button">🗑️</button>
+              <button type="button" onClick={removeHandler}>
+                🗑️
+              </button>
             </li>
           ))
         ) : (

@@ -2,6 +2,7 @@ import { useState } from "react";
 import styles from "./Contacts.module.css";
 import regexList from "../Constants/regexList";
 import Alert from "./Alert";
+import { v7 } from "uuid";
 
 function Contacts({ contacts, setContacts }) {
   const [name, setName] = useState("");
@@ -33,8 +34,12 @@ function Contacts({ contacts, setContacts }) {
     ) {
       setContacts(() => [
         ...contacts,
-        { name: `${name} ${lastName}`, email, phoneNumber },
+        { name: `${name} ${lastName}`, email, phoneNumber, id: v7() },
       ]);
+      setName("");
+      setLastName("");
+      setEmail("");
+      setPhoneNumber("");
     } else {
       setAlert("Please enter valid data!");
     }

@@ -42,11 +42,13 @@
 }
 .contact > div {
   display: flex;
+  align-items: center;
 }
 .contact span {
   background-color: #fff;
   border-radius: 50%;
   padding: 3px;
+  margin-right: 10px;
 }
 .contact button {
   border: none;
