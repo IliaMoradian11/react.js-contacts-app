@@ -1,51 +1,44 @@
 import { useState } from "react";
+import { v7 as uuidv7 } from "uuid";
+
 import styles from "./Contacts.module.css";
-import regexList from "../Constants/regexList";
 import Alert from "./Alert";
-import { v7 } from "uuid";
 import forms from "../Constants/forms";
 
 function Contacts({ contacts, setContacts }) {
-  const [formDatas, setFormDatas] = useState({
+  const [contact, setContact] = useState({
     name: "",
     lastName: "",
     email: "",
     phone: "",
   });
-  const [alert, setAlert] = useState(false);
+  const [alert, setAlert] = useState(["", 0]);
 
   function changeHandler(event) {
     const name = event.target.name;
     const value = event.target.value;
-    setFormDatas((formDatas) => ({ ...formDatas, [name]: value }));
+    setContact((contact) => ({ ...contact, [name]: value }));
   }
 
   function submitHandler(event) {
     event.preventDefault();
-    if (
-      regexList[0].test(formDatas.name) &&
-      regexList[0].test(formDatas.lastName) &&
-      regexList[1].test(formDatas.email) &&
-      regexList[2].test(formDatas.phone)
-    ) {
-      setAlert(false);
+    if (contact.name && contact.lastName && contact.email && contact.phone) {
+      setAlert(["", 0]);
       setContacts(() => [
         ...contacts,
         {
-          name: `${formDatas.name} ${formDatas.lastName}`,
-          email: formDatas.email,
-          phone: formDatas.phone,
-          id: v7(),
+          ...contact,
+          id: uuidv7(),
         },
       ]);
-      setFormDatas({
+      setContact({
         name: "",
         lastName: "",
         email: "",
         phone: "",
       });
     } else {
-      setAlert("Please enter valid data!");
+      setAlert(["Please enter valid data!", alert[1] + 1]);
     }
   }
 
@@ -59,7 +52,7 @@ function Contacts({ contacts, setContacts }) {
             className={styles.input}
             placeholder={form.placeholder}
             onChange={changeHandler}
-            value={formDatas[form.name]}
+            value={contact[form.name]}
             name={form.name}
           />
         ))}

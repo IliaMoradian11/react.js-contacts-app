@@ -2,12 +2,28 @@
   width: 100%;
   background-color: #ffebbe;
   color: #f44336;
-  padding: 10px;
+  padding: 10px 15px;
   border-radius: 10px;
   position: absolute;
   bottom: -55px;
   left: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 .dNone {
   display: none;
+}
+.closeBtn {
+  width: 25px;
+  height: 25px;
+  background-color: #f44336;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.closeBtn:hover {
+  opacity: 0.8;
 }

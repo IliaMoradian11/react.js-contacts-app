@@ -1,5 +1,5 @@
+import ContactItem from "./ContactItem";
 import styles from "./ContactsList.module.css";
-import { v7 } from "uuid";
 
 function ContactsList({ contacts, setContacts }) {
   function removeHandler(event) {
@@ -16,28 +16,15 @@ function ContactsList({ contacts, setContacts }) {
     <div className={styles.container}>
       <h2 className={styles.title}>Contacts List</h2>
       <ul
-        className={
-          contacts.length
-            ? styles.contactsContainer
-            : styles.contactsContainerEmpty
-        }
+        className={`${styles.contactsContainer} ${!contacts.length && styles.empty}`}
       >
         {contacts.length ? (
           contacts.map((contact) => (
-            <li className={styles.contact} key={v7()} data-id={contact.id}>
-              <div>{contact.name}</div>
-              <div>
-                <span>📬</span>
-                <p>{contact.email}</p>
-              </div>
-              <div>
-                <span>📞</span>
-                <p>{contact.phone}</p>
-              </div>
-              <button type="button" onClick={removeHandler}>
-                🗑️
-              </button>
-            </li>
+            <ContactItem
+              key={contact.id}
+              contact={contact}
+              removeHandler={removeHandler}
+            />
           ))
         ) : (
           <p className={styles.noContact}>No Contacts Yet!</p>
