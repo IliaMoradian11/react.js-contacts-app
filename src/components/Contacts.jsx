@@ -37,6 +37,7 @@ function Contacts({ contacts, setContacts }) {
         email: "",
         phone: "",
       });
+      document.activeElement.blur();
     } else {
       setAlert(["Please enter valid data!", alert[1] + 1]);
     }

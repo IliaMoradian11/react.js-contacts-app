@@ -21,6 +21,14 @@
 ::-webkit-scrollbar {
   width: 5px;
 }
+
 ::-webkit-scrollbar-thumb {
   background-color: #6b6b6f;
+}
+
+@media (max-width: 1000px) {
+  #root {
+    width: calc(100% - 20px);
+    margin: auto;
+  }
 }

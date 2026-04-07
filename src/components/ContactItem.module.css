@@ -13,6 +13,8 @@
 .contact > div {
   display: flex;
   align-items: center;
+  flex-basis: 0;
+  flex-grow: 1;
 }
 .contact span {
   background-color: #fff;
@@ -31,4 +33,10 @@
 }
 .contact button:hover {
   transform: scale(1.5);
+}
+
+@media (max-width: 425px) {
+  .contact {
+    flex-direction: column;
+  }
 }
