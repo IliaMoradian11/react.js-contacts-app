@@ -5,7 +5,10 @@ function Header() {
     <div className={styles.header}>
       <h1 className={styles.title}>Contact App</h1>
       <p className={styles.subtitle}>
-        <a href="google.com">React Project</a> | React project
+        <a href="https://react.dev" target="_blank">
+          React Project
+        </a>{" "}
+        | React project
       </p>
     </div>
   );
